@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #fafaf7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f3ee;
+  --text-primary: #141414;
+  --text-muted: #52525b;
+  --border-hairline: #e4e4de;
+  --brand-primary: #4f46e5;
+  --brand-primary-fg: #ffffff;
+  --brand-accent: #c6f432;
+  --brand-accent-fg: #141414;
+}
+
+.dark {
+  --bg-canvas: #101014;
+  --bg-surface: #18181f;
+  --bg-subtle: #22222b;
+  --text-primary: #fafaf7;
+  --text-muted: #a1a1aa;
+  --border-hairline: #2e2e38;
+  --brand-primary: #6366f1;
+  --brand-primary-fg: #ffffff;
+  --brand-accent: #c6f432;
+  --brand-accent-fg: #141414;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Space Grotesk", sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Marquee ticker animation */
+@keyframes gyanloop-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: gyanloop-marquee 32s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}
