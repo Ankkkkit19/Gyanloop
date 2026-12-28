@@ -114,7 +114,7 @@ export function AttendancePage() {
   };
 
   const handleExport = async () => {
-    const base = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
+    const base = import.meta.env.VITE_API_BASE_URL || "/api/v1";
     const res = await fetch(`${base}/attendance/export`, {
       headers: { Authorization: `Bearer ${getAccessToken()}` },
       credentials: "include",

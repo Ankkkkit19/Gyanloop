@@ -69,7 +69,7 @@ export function MaterialsPage() {
   };
 
   const handleDownload = async (m: MaterialItem) => {
-    const base = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
+    const base = import.meta.env.VITE_API_BASE_URL || "/api/v1";
     const res = await fetch(`${base}/materials/${m.id}/download`, {
       headers: { Authorization: `Bearer ${getAccessToken()}` },
       credentials: "include",
